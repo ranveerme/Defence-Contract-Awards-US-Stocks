@@ -145,7 +145,7 @@ The test group will probably only have a handful of events. Each one comes with 
 | **Timing** | war.gov's email alert records the minute each day's list goes live. That minute is "time zero". | The lists usually go live at 5:00pm New York time, but not always. |
 | **Trading costs** | For test-group events, I check the after-hours bid-ask spreads on a Bloomberg Terminal at the university. | Yahoo does not record bid-ask spreads. |
 
-**Known gaps:** Yahoo may not include the new 9pm to 4am overnight session, so after-hours (until 8pm) and pre-market (from 4am) are what I can measure. Quiet stocks may not trade every minute after hours.
+**Known gaps:** Yahoo does not include the new overnight session: the first run, on 20 December 2026, found no prices at all between 8pm and 4am. So after-hours (until 8pm) and pre-market (from 4am) are what I can measure. That still covers the first three hours after the 5pm announcement. Trading outside regular hours is thin: the first run saved roughly 110 to 130 prices per company per day, out of a possible 605 minutes, because Yahoo only records a minute when there is a trade.
 
 ## Current status (beta)
 
