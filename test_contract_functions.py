@@ -14,6 +14,7 @@ from contract_functions import make_key, get_competition_label, make_usaspending
 from contract_functions import make_file_name, get_unique_tickers
 from contract_functions import find_day_zero, estimate_alpha_beta, mean_and_t_stat, get_size_group, market_value_in_usd
 from contract_functions import get_value_on
+from contract_functions import get_live_tickers, in_time_windows, day_is_complete
 
 
 # Creating an empty list to store whether each test passed (True) or failed (False)
@@ -334,6 +335,40 @@ test_results.append(check("Boundary", "London price in pence: 500p x 1m shares a
 test_results.append(check("Normal", "Tokyo price in yen: 3000 yen x 1m shares at 150 yen per dollar", 20000000.0, market_value_in_usd(1000000, 3000, "JPY", 1.25, 1.1, 0.65, 150)))
 test_results.append(check("Erroneous", "currency with no exchange rate", 0, market_value_in_usd(1000000, 5, "CHF", 1.25, 1.1, 0.65, 150)))
 
+
+
+
+
+
+
+
+# Live phase functions
+print()
+print("LIVE PHASE: WHICH COMPANIES TO RECORD")
+live_tickers = get_live_tickers(ticker_rows)
+test_results.append(check("Normal", "a US company still listed is recorded", True, "LMT" in live_tickers))
+test_results.append(check("Boundary", "London listing is left out", False, "BA.L" in live_tickers))
+test_results.append(check("Boundary", "Tokyo listing is left out", False, "5019.T" in live_tickers))
+test_results.append(check("Boundary", "delisted company (old Raytheon) is left out", False, "RTN" in live_tickers))
+test_results.append(check("Normal", "RTX is recorded even though one of its rows has an end date", True, "RTX" in live_tickers))
+test_results.append(check("Normal", "each ticker only once", len(live_tickers), len(set(live_tickers))))
+
+print()
+print("LIVE PHASE: PARTS OF THE DAY")
+test_results.append(check("Normal", "5:05pm, just after the contracts are published", True, in_time_windows("17:05")))
+test_results.append(check("Normal", "the 9:30am open", True, in_time_windows("09:30")))
+test_results.append(check("Boundary", "3:55pm, start of the evening window", True, in_time_windows("15:55")))
+test_results.append(check("Boundary", "8:00pm, end of after-hours, not kept", False, in_time_windows("20:00")))
+test_results.append(check("Boundary", "4:00am, start of pre-market", True, in_time_windows("04:00")))
+test_results.append(check("Normal", "midday is not kept", False, in_time_windows("12:30")))
+test_results.append(check("Erroneous", "11pm overnight is not kept", False, in_time_windows("23:00")))
+
+print()
+print("LIVE PHASE: IS A DAY COMPLETE?")
+test_results.append(check("Normal", "yesterday is complete", True, day_is_complete("2027-01-04", "2027-01-05", "09:00")))
+test_results.append(check("Boundary", "today after 8:05pm is complete", True, day_is_complete("2027-01-04", "2027-01-04", "21:30")))
+test_results.append(check("Boundary", "today at 8:04pm is not complete yet", False, day_is_complete("2027-01-04", "2027-01-04", "20:04")))
+test_results.append(check("Erroneous", "a future date is not complete", False, day_is_complete("2027-01-06", "2027-01-04", "21:30")))
 
 
 

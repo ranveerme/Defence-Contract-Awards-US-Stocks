@@ -671,3 +671,71 @@ def market_value_in_usd(shares, price, currency, gbp_usd, eur_usd, aud_usd, usd_
         return value / usd_jpy
     else:
         return 0
+
+
+
+
+
+
+
+
+
+# ---------------------------------------------------------------------------------------------
+# Live phase functions
+# These are used by live_prices.py and live_contracts.py
+# ---------------------------------------------------------------------------------------------
+
+# Defining a function to choose which companies to record in the live phase
+# Each row in ticker_rows looks like [keyword, ticker, parent company, start date, end date, notes]
+# We keep tickers that are still listed (a row with no end date) and listed in the US (no "." in the
+# ticker, so not "BA.L" or "5019.T"), because after-hours trading is a US thing
+def get_live_tickers(ticker_rows):
+    tickers = []
+
+    for row in ticker_rows:
+        ticker = row[1]
+        end_date = row[4]
+
+        if end_date == "" and "." not in ticker and ticker not in tickers:
+            tickers.append(ticker)
+
+    tickers.sort()
+    return tickers
+
+
+
+
+
+# The parts of the day we keep, in New York time, written as "HH:MM" text
+# Evening: the 4pm close, then after-hours trading until 8pm (contracts are published at 5pm)
+# Morning: pre-market trading from 4am, then the 9:30am open and the first half hour
+evening_start = "15:55"
+evening_end = "20:00"
+morning_start = "04:00"
+morning_end = "10:00"
+
+
+# Defining a function to check whether a time is in one of the parts of the day we keep
+# "HH:MM" text can be compared like normal text, e.g. "17:05" < "20:00"
+def in_time_windows(time_text):
+    in_evening = evening_start <= time_text < evening_end
+    in_morning = morning_start <= time_text < morning_end
+
+    if in_evening or in_morning:
+        return True
+    else:
+        return False
+
+
+
+
+
+# Defining a function to check whether a day's prices are complete and can be saved
+# A day is complete once after-hours trading has finished at 8pm New York time (with 5 minutes to spare)
+def day_is_complete(date_text, now_date, now_time):
+    if date_text < now_date:
+        return True
+    elif date_text == now_date and now_time >= "20:05":
+        return True
+    else:
+        return False
