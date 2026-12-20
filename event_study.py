@@ -508,8 +508,8 @@ for name in size_groups:
         trading_day_averages.append(group["Trading day AR (%)"].mean())
 
 split_table = pd.DataFrame({
-    "Overnight gap (can't be traded)": gap_averages,
-    "Trading day (can be traded)": trading_day_averages
+    "Overnight gap (outside regular hours)": gap_averages,
+    "Trading day (regular hours)": trading_day_averages
 }, index=group_labels)
 
 split_table.plot(kind="bar", figsize=(9, 5), color=["steelblue", "orange"], rot=0)

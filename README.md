@@ -4,7 +4,7 @@
 
 Do the share prices of US-listed companies react when the US Department of War (formerly the Department of Defense) announces that they have won a contract, and if they do, could that reaction actually be traded?
 
-Every business day at 5pm Eastern time, the department publishes every contract it has awarded worth $7.5 million or more. That is an hour after the US stock market closes, so anyone who wants to trade on the news has to wait for the next morning's open, by which point the price may already have moved.
+Every business day at 5pm Eastern time, the department publishes every contract it has awarded worth $7.5 million or more. That is an hour after the US stock market's regular session closes. The news can be traded after hours, but few people trade then, so most of the market cannot react until the next morning's open, by which point the price may already have moved.
 
 This follows on from my [Bank of England event study](https://github.com/ranveerme/Bank-of-England-Decisions-UK-Bank-Stocks). That project asked whether an announcement moves prices. This one also asks whether the move can be captured after costs. It also gives a much bigger sample: thousands of contract awards instead of 16 rate decisions.
 
@@ -17,19 +17,111 @@ I broke the main question into six smaller ones:
 - **H1 – Announcement effect:** companies that win a contract earn positive abnormal returns on the first trading day after the announcement.
 - **H2 – Size relative to the company:** the effect is bigger when the contract is large compared with the company's market value. A $50 million contract should mean nothing to Lockheed Martin but a lot to a small drone maker.
 - **H3 – New news vs old news:** brand new, competitively bid contracts move prices more than modifications, option exercises and orders on contracts that already existed.
-- **H4 – Can it be traded?** Most of the reaction happens overnight (from the close to the next day's open), before anyone can trade, so the part left during the trading day is too small to survive costs.
+- **H4 – Can it be traded?** Most of the reaction happens outside regular trading hours (between the close and the next day's open), when only thin after-hours and pre-market trading is possible, so the part left during the regular trading day is too small to survive costs.
 - **H5 – Drift:** smaller, less-followed companies keep drifting upwards for a few days after the announcement because the market under-reacts at first.
 - **H6 – Leaks:** shares rise in the days *before* the announcement, which would suggest the news leaked and someone traded on it early.
 
 H4 and H5 pull in opposite directions, which is what makes the result interesting either way.
 
+Phase 2 adds two more, because US exchanges started trading 23 hours a day on 6 December 2026:
+
+- **H7 – Speed:** most of the price move happens within minutes of the 5pm announcement, in after-hours trading.
+- **H8 – Costs:** after-hours bid-ask spreads are bigger than whatever gain is left.
+
 These are hypotheses, *not* assumptions that the results must support.
 
 ## Project plan
 
-**Phase 1 – Historic (2015 to 2026).** Download every Department of Defense contract action of $7.5 million or more, match the winning companies to their share prices, and run the event study for H1 to H6. Whatever survives becomes one simple trading rule, e.g. "buy at the next open if the contract is at least X% of market value and is a new competitive award, sell at the close three days later".
+**Phase 1 – Historic (2015 to 2026).** Download every Department of Defense contract action of $7.5 million or more, match the winning companies to their share prices, and run the event study for H1 to H6. The plan was to turn whatever survived into one simple trading rule, e.g. "buy at the next open if the contract is at least X% of market value and is a new competitive award, sell at the close three days later". As the Results show, no buy-and-hold rule survived the checks.
 
-**Phase 2 – Live.** Write the rule into this README and commit it *before* the live test starts, so the dated commit shows it was not changed afterwards. Then collect each evening's new contract announcements, log paper trades and compare the live results with the backtest for at least three months.
+**Phase 2 – Live, after hours.** Phase 1 found that the reaction to big new contracts happens outside regular hours (see Results). Phase 2 tests whether it can be captured now that US stocks trade 23 hours a day. Before it starts, I will write a prediction and a paper-trading rule into this README and commit them, so the dated commit shows they were not changed afterwards. Then, for at least three months, I will record each evening's new contract announcements and the after-hours prices that follow.
+
+## Results (Phase 1)
+
+All numbers are average abnormal returns in percentage points, with t-statistics in brackets. The benchmark is SPY (the S&P 500).
+
+**The data:** 80,601 Department of Defense contract actions of $7.5 million or more, from January 2015 to August 2026. 37,854 were won by a listed company I could match to a share price. After leaving out funding-only actions and combining each company's contracts on the same day, that gave 17,268 events. 15,334 could be measured. 1,017 were left out because the company has since delisted and has no prices, 502 because there was not enough price history before the contract, and 415 because of missing prices around the contract.
+
+### Summary
+
+| Hypothesis | Result |
+|---|---|
+| **H1** Announcement effect | **Not supported.** On average, contracts barely move share prices: day 0 +0.02 (1.5) across 15,334 events. |
+| **H2** Size relative to the company | **Supported.** Only contracts worth 1% or more of the company's market value move the price: day 0 +0.18 (2.1). Every smaller group is close to zero. |
+| **H3** New news vs old news | **Supported, on a small sample.** Among big contracts, new contracts move the price by +0.81 (2.2) on day 0. Orders on existing contracts move it by -0.07 (-0.5). Based on 90 big new contracts. |
+| **H4** Can it be traded? | **Supported.** About three-quarters of the reaction to big new contracts (+0.63 of +0.81) happens between the close and the next open. |
+| **H5** Drift | **Not robust.** Big contracts drift up +0.38 (2.3) over the next five days, but the drift disappears for "clean" events and comes mostly from 2023-2026 and a few companies. |
+| **H6** Leaks | **Not supported.** No group rises in the days before the announcement. |
+
+### Contract size (H2)
+
+| Contract as % of company's market value | Events | Days -5 to -1 | Day 0 | Overnight | Trading day | Days +1 to +5 |
+|---|---|---|---|---|---|---|
+| Under 0.01% | 1,011 | -0.13 (-1.1) | +0.05 (1.0) | 0.00 (0.2) | +0.04 (0.9) | -0.01 (-0.1) |
+| 0.01% to 0.1% | 7,552 | -0.02 (-0.5) | -0.01 (-0.6) | +0.01 (1.4) | -0.02 (-1.6) | -0.06 (-1.5) |
+| 0.1% to 1% | 5,814 | -0.01 (-0.3) | +0.03 (1.4) | +0.03 (1.9) | +0.01 (0.4) | +0.04 (0.8) |
+| 1% or more | 957 | +0.10 (0.7) | +0.18 (2.1) | +0.11 (2.6) | +0.09 (1.3) | +0.38 (2.3) |
+
+![Average cumulative abnormal return by contract size](car_by_size.png)
+
+Most defence contracts are not news. They are part of programmes the market already knows about, or they are tiny next to the company. Only the biggest group, where a contract is worth at least 1% of the company, shows a reaction.
+
+### New vs old news within big contracts (H3)
+
+| Big contracts (1% or more) | Events | Day 0 | Overnight | Trading day | Days +1 to +5 |
+|---|---|---|---|---|---|
+| New contract | 90 | +0.81 (2.2) | +0.63 (2.4) | +0.20 (0.8) | +0.63 (1.2) |
+| Order on existing contract | 201 | -0.07 (-0.5) | -0.03 (-0.4) | 0.00 (0.0) | +0.42 (1.3) |
+| Option | 209 | +0.23 (1.6) | +0.12 (2.0) | +0.13 (1.0) | +0.32 (0.9) |
+| Modification | 457 | +0.13 (1.0) | +0.06 (1.1) | +0.09 (0.9) | +0.35 (1.4) |
+| Competed | 589 | +0.22 (1.8) | +0.15 (2.5) | +0.09 (0.9) | +0.37 (1.6) |
+| Not competed | 368 | +0.11 (1.2) | +0.05 (0.9) | +0.10 (1.1) | +0.40 (1.7) |
+
+The clearest result in the project: genuinely new business moves the share price, while work the market already expected (orders under an existing contract) does not. Competed contracts move it a little more than non-competed ones, but the difference is small.
+
+### Overnight vs trading day (H4)
+
+![Day 0 abnormal return: overnight gap vs trading day](gap_vs_trading_day.png)
+
+For big new contracts, +0.63 (2.4) of the +0.81 day 0 reaction happens between the 4pm close and the 9:30am open, and only +0.20 (0.8) during the regular trading day. Someone buying at the next morning's open would miss most of the move.
+
+"Overnight" here includes after-hours (4pm to 8pm) and pre-market (4am to 9:30am) trading, which existed throughout the sample. So the reaction does not happen when trading is impossible. It happens when very few people are trading. Whether it could be captured after hours is what Phase 2 tests.
+
+### Does the drift hold up? (H5)
+
+| Big contracts (1% or more) | Events | Days +1 to +5 |
+|---|---|---|
+| All | 957 | +0.38 (2.3) |
+| Without the three companies with the most events (V2X, Lockheed Martin, Huntington Ingalls) | 533 | +0.59 (2.4) |
+| 2015 to 2022 | 660 | +0.21 (1.1) |
+| 2023 to 2026 | 297 | +0.76 (2.5) |
+| Clean events only (no other contract for the same company within 10 days) | 209 | -0.17 (-0.4) |
+| Using ITA (a US aerospace and defence fund) as the benchmark | 957 | +0.29 (1.8) |
+
+At first the drift looked like the market under-reacting to big contracts. It did not survive the checks:
+
+- **It disappears for clean events.** It only shows up when a company wins several contracts within days of each other, so the later contracts are the most likely cause, not a slow reaction to the first one.
+- **It comes mostly from 2023-2026,** when defence stocks rallied. But it is not just the rally: using a defence fund as the benchmark only reduces the 2023-2026 drift from +0.76 to +0.64 (2.2).
+- **A few companies carry much of it.** Fluor alone averages +3.31 (2.3) over 42 events.
+
+If I had chosen a trading rule using 2015-2022, which was the plan, the drift would not have been significant enough to pick. So there is no reliable "buy after the announcement and hold" strategy in this data.
+
+### Checks on the main result
+
+- **Benchmark:** using ITA instead of SPY, big contracts move +0.21 (2.7) on day 0, and big new contracts +0.91 (2.5), +0.64 (2.3) of it overnight. Same story.
+- **Clean events:** the overnight jump for big contracts survives: +0.27 (2.0).
+- **Looking at a lot of numbers:** these tables contain over 100 averages, so a few will pass t = 2 by luck. For example, option exercises show a fall in the days before they are announced, which is the wrong direction for a leak. I only trust results that hold across several checks, like the jump for big new contracts.
+
+### What it means
+
+The market treats most defence contracts as non-news. It does react to big new contracts, by about 0.8% on the first full trading day, and most of that happens before the regular session opens. The drift that first looked like an opportunity came from clusters of contracts. So the question that remains is the one Phase 2 tests: now that US stocks trade 23 hours a day, can the move be captured outside regular hours, and do wide after-hours spreads eat what is left?
+
+### What I learned
+
+- **A result can look strong and still disappear.** The drift had a t-statistic of 2.3, but it vanished as soon as I removed overlapping events.
+- **A method choice can create a result.** My first way of splitting day 0 used the full-day alpha for the overnight part. That made each stock's normal overnight return look like a reaction to the contract (t = 6.7 overall). Giving each part its own alpha and beta brought it down to 3.0, and the effect only remained where it should, in the big contracts.
+- **Data access shapes research.** war.gov blocked automated downloads, so I switched to USAspending. That changed what "the date of the contract" means, which is now a limitation I need to check.
+- **The event window matters,** as in my BoE study. Here, splitting day 0 at the open showed where the reaction happens, which a close-to-close return would have hidden.
 
 ## Current status (beta)
 
@@ -49,10 +141,10 @@ What works so far:
 
 Still to do:
 
-1. Write up the event study results
-2. Backtest trading rules with realistic costs, choosing them on 2015-2022 and checking them on 2023-2026
-3. Find a data source for the live phase that allows automated access
-4. Freeze the trading rule and start the live paper-trading log
+1. Check a sample of USAspending dates against the dates war.gov announced the contracts
+2. Find a source of daily announcements that allows automated access (probably war.gov's email alerts)
+3. Freeze the Phase 2 prediction and paper-trading rule, then start the live log of after-hours prices
+4. Optional: repeat Phase 1 with a database that keeps delisted companies and real historical market values (e.g. Datastream)
 
 ## Event study method
 
@@ -60,7 +152,7 @@ This builds on the method from my BoE study, with three changes.
 
 **1. One event per company per day.** Lockheed Martin wins a contract almost every trading day, so all of a company's contracts on the same date are added together into one event. The award type and competition label come from the biggest contract that day. Funding-only actions are left out because they are not new information.
 
-**2. Day 0 is the first trading day after the contract.** Contracts are announced at 5pm New York time, after the market closes, so day 0 is the first chance to trade on the news. A contract signed on a Saturday has Monday as day 0.
+**2. Day 0 is the first trading day after the contract.** Contracts are announced at 5pm New York time, after the market closes, so day 0 is the first full trading session after the news. A contract signed on a Saturday has Monday as day 0.
 
 **3. A market model instead of a simple market adjustment.** In my BoE study the abnormal return was the bank's return minus the FTSE 100's return, which assumes every bank moves one-for-one with the market. Defence companies usually move less than the market, so this time each company gets its own alpha and beta, estimated from trading days -250 to -31 (about a year, stopping a month early so the contract cannot affect them):
 
@@ -71,7 +163,7 @@ abnormal return = actual return - expected return
 
 The market is SPY, a fund that tracks the S&P 500. Its opening prices are real trades, which matters for the next part.
 
-**Splitting day 0 (H4).** Day 0's return is split into the overnight gap (yesterday's close to today's open, which nobody could trade on) and the trading day (today's open to today's close, which a trader could capture by buying at the open). Opening prices are adjusted for dividends in the same way as closing prices, so the two parts multiply back to the full day's return. Stocks behave differently overnight and during the day (many earn most of their normal return overnight), so each part gets its own alpha and beta. My first version used the full-day model for both parts, and that made a normal overnight return look like a reaction to the contract.
+**Splitting day 0 (H4).** Day 0's return is split into the overnight gap (yesterday's 4pm close to today's 9:30am open, when there is only thin after-hours and pre-market trading) and the trading day (today's open to today's close, which a trader could capture by buying at the open). Opening prices are adjusted for dividends in the same way as closing prices, so the two parts multiply back to the full day's return. Stocks behave differently overnight and during the day (many earn most of their normal return overnight), so each part gets its own alpha and beta. My first version used the full-day model for both parts, and that made a normal overnight return look like a reaction to the contract.
 
 **Size (H2).** Each contract's value is compared with the company's market value the day before day 0, in dollars (London, Paris, Frankfurt, Sydney and Tokyo prices are converted using that day's exchange rate). Events are grouped into under 0.01%, 0.01% to 0.1%, 0.1% to 1%, and 1% or more.
 
@@ -99,7 +191,7 @@ For each month from January 2015 to August 2026, the script asks for Department 
 | Description | The government's short description | USS BATAAN (LHD 5)FY 24 DSRA |
 | NAICS, PSC | Industry and product codes | 336611, J998 |
 
-"Funding only" actions just add money to work that was already agreed, so they are probably not news. The event study will most likely leave them out.
+"Funding only" actions just add money to work that was already agreed, so they are not news. The event study leaves them out.
 
 ## Matching companies to tickers
 

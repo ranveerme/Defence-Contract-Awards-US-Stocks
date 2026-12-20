@@ -519,8 +519,8 @@ def get_unique_tickers(ticker_column):
 # ---------------------------------------------------------------------------------------------
 
 # Defining a function to find "day 0": the first trading day AFTER the contract date
-# Contracts are announced at 5pm New York time, after the market has closed, so the first chance
-# to trade on the news is the next trading day
+# Contracts are announced at 5pm New York time, after the regular session has closed, so the first full
+# trading session after the news is the next trading day
 # dates must be a sorted list of "YYYY-MM-DD" text, which can be compared like normal text
 # This is a binary search: each step halves the part of the list still being searched
 # It gives back the position of day 0 in the list, or -1 if there is no trading day after the date
