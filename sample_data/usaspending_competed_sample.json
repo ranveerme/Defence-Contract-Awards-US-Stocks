@@ -1,0 +1,9 @@
+{
+  "_note": "The examples from usaspending_all_sample.json that USAspending returned when filtered to competed contracts (extent competed codes A, D, E, F and CDO).",
+  "limit": 100,
+  "page_metadata": {"page": 1, "hasNext": false, "hasPrevious": false, "next": null, "previous": null},
+  "results": [
+    {"Action Date": "2024-03-21", "Action Type": null, "Award ID": "N0002424C4418", "Award Type": "DEFINITIVE CONTRACT", "Awarding Sub Agency": "Department of the Navy", "Mod": "0", "NAICS": {"code": "336611", "description": "SHIP BUILDING AND REPAIRING"}, "PSC": {"code": "J998", "description": "NON-NUCLEAR SHIP REPAIR (EAST)"}, "Recipient Name": "METRO MACHINE CORP.", "Recipient UEI": "J1FCJLK5LGU5", "Transaction Amount": 311193234, "Transaction Description": "USS BATAAN (LHD 5)FY 24 DSRA", "generated_internal_id": "CONT_AWD_N0002424C4418_9700_-NONE-_-NONE-"},
+    {"Action Date": "2024-03-25", "Action Type": "G", "Award ID": "HC108424F0023", "Award Type": "BPA CALL", "Awarding Sub Agency": "Defense Information Systems Agency", "Mod": "P00001", "NAICS": {"code": "511210", "description": "SOFTWARE PUBLISHERS"}, "PSC": {"code": "7A21", "description": "IT AND TELECOM - BUSINESS APPLICATION SOFTWARE (PERPETUAL LICENSE SOFTWARE)"}, "Recipient Name": "DELL MARKETING L.P.", "Recipient UEI": "HJLSY7RZV8X6", "Transaction Amount": 262453497.25, "Transaction Description": "MICROSOFT M365 E5", "generated_internal_id": "CONT_AWD_HC108424F0023_9700_N6600121A0083_9700"}
+  ]
+}

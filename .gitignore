@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+scraper_log.txt
+prices/

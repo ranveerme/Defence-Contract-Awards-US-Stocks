@@ -1,0 +1,98 @@
+Keyword,Ticker,Parent company,Start date,End date,Notes
+Lockheed Martin,LMT,Lockheed Martin,,,
+Sikorsky,LMT,Lockheed Martin,2015-11-06,,Bought by Lockheed Martin in Nov 2015
+Sikorsky,RTX,United Technologies (now RTX),,2015-11-05,Owned by United Technologies before Nov 2015
+Raytheon,RTX,RTX,2020-04-03,,Raytheon Technologies formed in Apr 2020
+Raytheon,RTN,Raytheon Co.,,2020-04-02,Old Raytheon Co. - delisted so Yahoo may not have prices
+RTX Corp,RTX,RTX,,,Raytheon Technologies renamed itself RTX in 2023
+United Technologies,RTX,RTX,,,RTX price history before 2020 is United Technologies
+Pratt & Whitney,RTX,RTX,,,
+Collins Aerospace,RTX,RTX,,,
+Rockwell Collins,RTX,RTX,2018-11-26,,Bought by United Technologies in Nov 2018
+Rockwell Collins,COL,Rockwell Collins,,2018-11-25,Delisted so Yahoo may not have prices
+General Dynamics,GD,General Dynamics,,,
+Electric Boat,GD,General Dynamics,,,
+Bath Iron Works,GD,General Dynamics,,,
+National Steel and Shipbuilding,GD,General Dynamics,,,
+Gulfstream,GD,General Dynamics,,,
+Metro Machine,GD,General Dynamics,,,Norfolk ship repair yard owned by General Dynamics NASSCO
+Northrop Grumman,NOC,Northrop Grumman,,,
+Orbital ATK,NOC,Northrop Grumman,2018-06-06,,Bought by Northrop Grumman in Jun 2018
+Orbital ATK,OA,Orbital ATK,,2018-06-05,Delisted so Yahoo may not have prices
+Alliant Techsystems,NOC,Northrop Grumman,2018-06-06,,Contracts kept the Alliant Techsystems name through Orbital ATK and Northrop
+Alliant Techsystems,OA,Orbital ATK,2015-02-09,2018-06-05,Delisted so Yahoo may not have prices
+Alliant Techsystems,ATK,Alliant Techsystems,,2015-02-08,Became Orbital ATK in Feb 2015 - delisted
+Boeing,BA,Boeing,,,
+Insitu,BA,Boeing,,,
+L3Harris,LHX,L3Harris,,,Also matches L3 Harris because spaces are removed
+Aerojet Rocketdyne,LHX,L3Harris,2023-07-28,,Bought by L3Harris in Jul 2023
+Aerojet Rocketdyne,AJRD,Aerojet Rocketdyne,,2023-07-27,Delisted so Yahoo may not have prices
+Harris Corp,LHX,L3Harris,,,LHX price history before Jun 2019 is Harris
+L3 Technologies,LHX,L3Harris,2019-06-29,,Contracts kept the L3 Technologies name after the L3Harris merger
+L3 Technologies,LLL,L3 Technologies,,2019-06-28,Delisted so Yahoo may not have prices
+L-3,LHX,L3Harris,2019-06-29,,
+L-3,LLL,L3 Technologies,,2019-06-28,L-3 Communications - delisted so Yahoo may not have prices
+Huntington Ingalls,HII,Huntington Ingalls,,,
+Newport News Shipbuilding,HII,Huntington Ingalls,,,
+Ingalls Shipbuilding,HII,Huntington Ingalls,,,
+BAE Systems,BA.L,BAE Systems,,,London listed - prices are in pence
+Rolls-Royce,RR.L,Rolls-Royce,,,London listed - prices are in pence
+Leidos,LDOS,Leidos,,,
+Booz Allen Hamilton,BAH,Booz Allen Hamilton,,,
+Science Applications International,SAIC,SAIC,,,
+CACI,CACI,CACI,,,
+KBR,KBR,KBR,,,
+Parsons,PSN,Parsons,,,Listed May 2019 - no prices before that
+Jacobs Engineering,J,Jacobs,,,
+Jacobs Technology,J,Jacobs,,,
+AeroVironment,AVAV,AeroVironment,,,
+Kratos,KTOS,Kratos,,,
+Mercury Systems,MRCY,Mercury Systems,,,
+Textron,TXT,Textron,,,
+Bell Helicopter,TXT,Textron,,,
+Honeywell,HON,Honeywell,,,
+General Electric,GE,GE Aerospace,,,
+GE Aviation,GE,GE Aerospace,,,
+GE Aerospace,GE,GE Aerospace,,,
+Oshkosh,OSK,Oshkosh,,,
+Leonardo DRS,DRS,Leonardo DRS,,,Listed in the US from Nov 2022
+V2X,VVX,V2X,,,
+Vectrus,VVX,V2X,,,Vectrus became V2X in 2022
+Palantir,PLTR,Palantir,,,Listed Sep 2020
+Curtiss-Wright,CW,Curtiss-Wright,,,
+TransDigm,TDG,TransDigm,,,
+Teledyne,TDY,Teledyne,,,
+Moog,MOG-A,Moog,,,
+BWX Technologies,BWXT,BWX Technologies,,,
+Amentum,AMTM,Amentum,,,Listed Sep 2024
+Fluor,FLR,Fluor,,,
+AECOM,ACM,AECOM,,,
+Hewlett Packard Enterprise,HPE,Hewlett Packard Enterprise,,,
+Microsoft,MSFT,Microsoft,,,
+Amazon Web Services,AMZN,Amazon,,,
+Oracle,ORCL,Oracle,,,
+Dell Technologies,DELL,Dell,,,
+Dell Marketing,DELL,Dell,,,
+Dell Federal,DELL,Dell,,,
+Cardinal Health,CAH,Cardinal Health,,,
+Owens & Minor,OMI,Owens & Minor,,,
+Owens and Minor,OMI,Owens & Minor,,,
+McKesson,MCK,McKesson,,,
+Elbit Systems,ESLT,Elbit Systems,,,
+Rheinmetall,RHM.DE,Rheinmetall,,,Frankfurt listed - prices are in euros
+Thales,HO.PA,Thales,,,Paris listed - prices are in euros
+Rocket Lab,RKLB,Rocket Lab,,,Listed Aug 2021
+Redwire,RDW,Redwire,,,
+Humana,HUM,Humana,,,Military health insurance (TRICARE)
+UnitedHealth,UNH,UnitedHealth,,,Military health insurance (TRICARE)
+Health Net,CNC,Centene,2016-03-24,,Bought by Centene in Mar 2016
+Health Net,HNT,Health Net,,2016-03-23,Delisted so Yahoo may not have prices
+Express Scripts,CI,Cigna,2018-12-20,,Bought by Cigna in Dec 2018
+Express Scripts,ESRX,Express Scripts,,2018-12-19,Delisted so Yahoo may not have prices
+Pfizer,PFE,Pfizer,,,Includes Covid vaccine purchases
+Moderna,MRNA,Moderna,,,Listed Dec 2018 - includes Covid vaccine purchases
+Regeneron,REGN,Regeneron,,,
+Valero,VLO,Valero,,,Fuel
+BP Products,BP,BP,,,Fuel - US-listed shares so trading hours match the announcements
+Austal,ASB.AX,Austal,,,Australian listed - prices are in Australian dollars
+Idemitsu,5019.T,Idemitsu Kosan,,,Tokyo listed - prices are in yen
