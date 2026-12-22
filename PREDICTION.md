@@ -54,4 +54,4 @@ The test group will probably only have a handful of events, so its results are c
 
 ## Changes after the freeze
 
-None yet.
+**21 December 2026, before the test started.** Time zero is now 5:00pm New York time, the release time printed at the top of every list ("FOR RELEASE AT 5 PM ET"), instead of the time war.gov's email alert arrives. The first alert, for 21 December, arrived at 5:28pm, so the email shows when subscribers are told, not when the list goes live. The paper trade therefore buys at the first price at or after 5:10pm. I will also report the result of buying 10 minutes after the email arrives, as what someone relying on the email alone could have done.
