@@ -141,9 +141,11 @@ The test group will probably only have a handful of events. Each one comes with 
 | Part | How | Why this way |
 |---|---|---|
 | **Prices** (automatic) | GitHub Actions runs `live_prices.py` every weekday evening at 9:30pm New York time. It downloads minute-by-minute prices, including after-hours and pre-market trading, for every US-listed company in `tickers.csv` plus SPY and ITA. It keeps 3:55pm to 8pm and 4am to 10am New York time, and saves one compressed file per day. | Yahoo only keeps minute-by-minute prices for about a week, so they have to be collected as they happen. Each run looks back 5 days and fills in any day it missed. The prices are saved in a separate private repo, because Yahoo's data is for personal use. The results calculated from them go here. |
-| **Announcements** (by hand, monthly) | I save each day's war.gov contracts page from my browser into the `announcements` folder, and `live_contracts.py` lists the contracts in them, using the same war.gov paragraph reader as before. | war.gov blocks scripts, and its email alerts and RSS feed only contain a link to the page, not the contracts. Saving the pages by hand is normal use of the site. Because the prices are recorded for every company every day, the pages can be saved later without losing anything. US government text is public domain, so the pages can go in this repo. |
-| **Timing** | war.gov's email alert records the minute each day's list goes live. That minute is "time zero". | The lists usually go live at 5:00pm New York time, but not always. |
+| **Announcements** (by hand, monthly) | I save each day's war.gov contracts page from my browser into the `announcements` folder, and `live_contracts.py` lists the contracts in them, using the same war.gov paragraph reader as before. | war.gov blocks scripts, so the pages cannot be downloaded automatically. Saving them by hand is normal use of the site. The daily email alerts also contain the contracts, and I keep them as a backup. Because the prices are recorded for every company every day, the pages can be saved later without losing anything. US government text is public domain, so the pages can go in this repo. |
+| **Timing** | Every list says "FOR RELEASE AT 5 PM ET", so 5:00pm New York time is "time zero". The email alert records when subscribers are actually told. | The first email arrived at 5:28pm, 28 minutes after the list went live, so the email time cannot be time zero. It gives a second version of the paper trade instead: what someone relying on the email could have made. |
 | **Trading costs** | For test-group events, I check the after-hours bid-ask spreads on a Bloomberg Terminal at the university. | Yahoo does not record bid-ask spreads. |
+
+**The trade log.** Once a month, `paper_trades.py` applies the frozen rules to that month's contracts and the recorded prices, and rebuilds [TRADE_LOG.md](TRADE_LOG.md). For every event it shows the close-to-open move, how much of it had happened by 5:30pm, and what a paper trade would have made: buying at the first price at or after 5:10pm, selling at the next 9:30am open, minus the 0.5% cost. Every qualifying contract is included, whether the trade made money or not. The log only shows percentages, never Yahoo's prices.
 
 **Known gaps:** Yahoo does not include the new overnight session: the first run, on 20 December 2026, found no prices at all between 8pm and 4am. So after-hours (until 8pm) and pre-market (from 4am) are what I can measure. That still covers the first three hours after the 5pm announcement. Trading outside regular hours is thin: the first run saved roughly 110 to 130 prices per company per day, out of a possible 605 minutes, because Yahoo only records a minute when there is a trade.
 
@@ -162,17 +164,18 @@ What works so far:
 | `live_prices.py` | Phase 2. Records minute-by-minute prices, including after-hours and pre-market trading, for every US-listed company in `tickers.csv` plus SPY and ITA. Run every weekday by GitHub Actions in my private data repo. |
 | `live_contracts.py` | Phase 2. Reads the war.gov pages I save by hand into `announcements/` and lists every contract in them, matched to tickers, in `live_contracts.csv`. |
 | `PREDICTION.md` | Phase 2. The prediction, frozen before the live test starts. |
+| `paper_trades.py` | Phase 2. Applies the frozen rules to the contracts in `live_contracts.csv` and the minute-by-minute prices in my private data repo. Saves every trade in `paper_trades.csv` and rebuilds `TRADE_LOG.md`. Share counts are saved in `live_shares.csv` the first time each company is looked up, so re-running it later does not move an old trade into a different group. |
+| `TRADE_LOG.md` | Phase 2. The running log of every paper trade, with a summary for the test and control groups. Updated monthly. |
 | `tickers.csv` | My list of company names and their tickers, with start and end dates for mergers. |
-| `test_contract_functions.py` | 142 tests using normal, boundary and erroneous data, including real war.gov pages and real USAspending API results saved in `sample_data/`. |
+| `test_contract_functions.py` | 163 tests using normal, boundary and erroneous data, including real war.gov pages and real USAspending API results saved in `sample_data/`. |
 | `scraper.py` | Was meant to download war.gov's daily announcement pages, but war.gov blocks automated downloads (status code 403), so it is not used. Its paragraph reader lives on in `contract_functions.py` and reads the pages I save by hand for Phase 2. |
 
 Still to do:
 
-1. Freeze the Phase 2 prediction by committing `PREDICTION.md` before 4 January 2027
-2. Run the live test from 4 January to 30 June 2027, saving the war.gov pages once a month
-3. Check a sample of USAspending dates against the dates war.gov announced the contracts
-4. Analyse the live test and write up Phase 2
-5. Optional: repeat Phase 1 with a database that keeps delisted companies and real historical market values (e.g. Datastream)
+1. Run the live test from 4 January to 30 June 2027, saving the war.gov pages and updating the trade log once a month
+2. Check a sample of USAspending dates against the dates war.gov announced the contracts
+3. Analyse the live test and write up Phase 2
+4. Optional: repeat Phase 1 with a database that keeps delisted companies and real historical market values (e.g. Datastream)
 
 ## Event study method
 
@@ -291,10 +294,26 @@ Run the robustness checks:
 python robustness.py
 ```
 
-**Phase 2.** `live_prices.py` runs by itself on GitHub every weekday (in the private data repo). It can also be run by hand from the Actions tab there. After saving war.gov pages into `announcements/`, list their contracts with:
+**Phase 2.** `live_prices.py` runs by itself on GitHub every weekday (in the private data repo). It can also be run by hand from the Actions tab there. Once a month:
+
+1. Pull the latest prices into the private data repo, which sits next to this one in the same folder:
+
+```bash
+cd ../Defence-Contracts-Live-Data
+git pull
+cd ../Defence-Contract-Awards-US-Stocks
+```
+
+2. Save that month's war.gov pages into `announcements/` and list their contracts:
 
 ```bash
 python live_contracts.py
+```
+
+3. Work out the paper trades and rebuild the trade log:
+
+```bash
+python paper_trades.py
 ```
 
 ## Sources

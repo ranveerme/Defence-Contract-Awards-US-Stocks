@@ -739,3 +739,95 @@ def day_is_complete(date_text, now_date, now_time):
         return True
     else:
         return False
+
+
+
+
+
+
+
+
+
+# ---------------------------------------------------------------------------------------------
+# Paper trade functions
+# These are used by paper_trades.py, which follows the rules frozen in PREDICTION.md
+# ---------------------------------------------------------------------------------------------
+
+# Defining a function to add minutes to a time written as "HH:MM" text, e.g. "17:28" + 10 = "17:38"
+def add_minutes(time_text, minutes):
+    hours = int(time_text[0:2])
+    mins = int(time_text[3:5]) + minutes
+
+    hours = hours + mins // 60
+    mins = mins % 60
+
+    return str(hours).zfill(2) + ":" + str(mins).zfill(2)
+
+
+
+
+
+# Defining a function to find the price at a given time: the last traded price at or before that minute
+# times are "HH:MM" text in order, prices are the matching closing price of each minute
+# It gives back 0 if there was no trade at or before that time
+def last_price_at_or_before(times, prices, time_text):
+    price = 0
+
+    for i in range(len(times)):
+        if times[i] <= time_text:
+            price = prices[i]
+
+    return price
+
+
+
+
+
+# Defining a function to find the first trade at or after a given time, but before end_time
+# This is when the paper trade buys. times are "HH:MM" text in order, prices are each minute's opening price
+# It gives back [time, price], or ["", 0] if nobody traded in that period
+def first_trade_at_or_after(times, prices, time_text, end_time):
+    for i in range(len(times)):
+        if times[i] >= time_text and times[i] < end_time:
+            return [times[i], prices[i]]
+
+    return ["", 0]
+
+
+
+
+
+# Defining a function to work out a percentage change, e.g. from 100 to 103 is 3.0
+# It gives back 0 if the starting price is missing (0), so check prices before using it
+def percent_change(start_price, end_price):
+    if start_price == 0:
+        return 0
+
+    return (end_price / start_price - 1) * 100
+
+
+
+
+
+# Defining a function to find the next trading day after a date
+# dates are "YYYY-MM-DD" text in order. It gives back "" if there is no later date yet
+def next_trading_day(dates, date):
+    for day in dates:
+        if day > date:
+            return day
+
+    return ""
+
+
+
+
+
+# Defining a function to put an event into the test group or the control group (see PREDICTION.md)
+# Test group: contracts worth 1% or more of the company. Control group: 0.1% to 1%. Smaller ones are left out
+def get_test_group(percent_of_market_value):
+    if percent_of_market_value >= 1:
+        return "Test"
+    elif percent_of_market_value >= 0.1:
+        return "Control"
+    else:
+        return ""

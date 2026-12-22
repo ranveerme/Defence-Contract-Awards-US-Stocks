@@ -15,6 +15,8 @@ from contract_functions import make_file_name, get_unique_tickers
 from contract_functions import find_day_zero, estimate_alpha_beta, mean_and_t_stat, get_size_group, market_value_in_usd
 from contract_functions import get_value_on
 from contract_functions import get_live_tickers, in_time_windows, day_is_complete
+from contract_functions import add_minutes, last_price_at_or_before, first_trade_at_or_after
+from contract_functions import percent_change, next_trading_day, get_test_group
 
 
 # Creating an empty list to store whether each test passed (True) or failed (False)
@@ -369,6 +371,46 @@ test_results.append(check("Normal", "yesterday is complete", True, day_is_comple
 test_results.append(check("Boundary", "today after 8:05pm is complete", True, day_is_complete("2027-01-04", "2027-01-04", "21:30")))
 test_results.append(check("Boundary", "today at 8:04pm is not complete yet", False, day_is_complete("2027-01-04", "2027-01-04", "20:04")))
 test_results.append(check("Erroneous", "a future date is not complete", False, day_is_complete("2027-01-06", "2027-01-04", "21:30")))
+
+
+
+
+
+# Paper trade functions
+print()
+print("PAPER TRADES: ADDING MINUTES")
+test_results.append(check("Normal", "10 minutes after 5:28pm", "17:38", add_minutes("17:28", 10)))
+test_results.append(check("Boundary", "crossing into the next hour", "18:05", add_minutes("17:55", 10)))
+test_results.append(check("Boundary", "adding 0 minutes", "17:00", add_minutes("17:00", 0)))
+
+print()
+print("PAPER TRADES: FINDING PRICES")
+# A quiet stock after hours: trades at 3:59pm, 5:12pm and 6:30pm only
+times = ["15:59", "17:12", "18:30"]
+closes = [100.0, 103.0, 104.0]
+opens = [99.9, 102.5, 103.8]
+test_results.append(check("Normal", "price at 5:30pm is the 5:12pm trade", 103.0, last_price_at_or_before(times, closes, "17:30")))
+test_results.append(check("Boundary", "a trade exactly at the time counts", 104.0, last_price_at_or_before(times, closes, "18:30")))
+test_results.append(check("Normal", "no trade since the close, so the price is still the 3:59pm one", 100.0, last_price_at_or_before(times, closes, "17:00")))
+test_results.append(check("Erroneous", "no trade at all before the time", 0, last_price_at_or_before(times, closes, "15:00")))
+test_results.append(check("Normal", "first trade at or after 5:10pm is at 5:12pm", ["17:12", 102.5], first_trade_at_or_after(times, opens, "17:10", "20:00")))
+test_results.append(check("Boundary", "a trade exactly at 5:12pm counts", ["17:12", 102.5], first_trade_at_or_after(times, opens, "17:12", "20:00")))
+test_results.append(check("Erroneous", "no trade before 8pm, so the paper trade cannot buy", ["", 0], first_trade_at_or_after(times, opens, "18:31", "20:00")))
+test_results.append(check("Normal", "from 100 to 103 is +3%", 3.0, round(percent_change(100, 103), 6)))
+test_results.append(check("Normal", "from 50 to 49 is -2%", -2.0, round(percent_change(50, 49), 6)))
+test_results.append(check("Erroneous", "a missing starting price gives 0", 0, percent_change(0, 103)))
+
+print()
+print("PAPER TRADES: NEXT TRADING DAY AND GROUPS")
+days = ["2027-01-14", "2027-01-15", "2027-01-19"]
+test_results.append(check("Normal", "Thursday to Friday", "2027-01-15", next_trading_day(days, "2027-01-14")))
+test_results.append(check("Normal", "Friday to Tuesday after a holiday Monday", "2027-01-19", next_trading_day(days, "2027-01-15")))
+test_results.append(check("Erroneous", "no later day yet", "", next_trading_day(days, "2027-01-19")))
+test_results.append(check("Normal", "2% of the company is the test group", "Test", get_test_group(2)))
+test_results.append(check("Boundary", "exactly 1% is the test group", "Test", get_test_group(1)))
+test_results.append(check("Boundary", "exactly 0.1% is the control group", "Control", get_test_group(0.1)))
+test_results.append(check("Normal", "0.5% is the control group", "Control", get_test_group(0.5)))
+test_results.append(check("Boundary", "0.09% is too small for either group", "", get_test_group(0.09)))
 
 
 
